@@ -184,11 +184,22 @@ public class FeedBridgeService extends Service {
             public void onServiceConnected(ComponentName name, IBinder service) {
                 if (mClosed) return;
                 mConnected = true;
+                FeedStatus.recordConnected(FeedBridgeService.this);
                 try {
                     mCallback.onServiceConnected(name, new ForwardingBinder(service, mCallers));
                 } catch (RemoteException e) {
                     Log.w(TAG, "Launcher went away", e);
                 }
+            }
+
+            @Override
+            public void onNullBinding(ComponentName name) {
+                // The Google app took the connection but handed back no feed: since its 17.84
+                // release (December 2026) it only serves system apps, and debuggable apps only on
+                // userdebug/eng builds of Android. Remember it so Fugueti can tell the user.
+                Log.w(TAG, "The Google app refused the feed for " + mLauncher
+                        + " (null binding): it no longer serves this bridge");
+                FeedStatus.recordBlocked(FeedBridgeService.this);
             }
 
             @Override

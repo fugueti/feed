@@ -31,5 +31,13 @@
                 <data android:scheme="app" />
             </intent-filter>
         </service>
+
+        <!-- Read by Fugueti's settings to warn when the Google app refuses the feed
+             (StatusProvider checks that the caller is an allowed Fugueti build). -->
+        <provider
+            android:name=".StatusProvider"
+            android:authorities="app.fugueti.feed.status"
+            android:directBootAware="true"
+            android:exported="true" />
     </application>
 </manifest>

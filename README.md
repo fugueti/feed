@@ -39,6 +39,10 @@ check the download.
 - Both apps must come from the official releases: the bridge only accepts Fugueti builds signed
   with the same key.
 - The Google app must be installed and enabled.
+- Since version 17.84 (December 2026), the Google app only serves its feed to system apps, so it
+  refuses this bridge on regular phones. Fugueti's settings then show a red warning. Until Google
+  changes this, the feed only works with an older version of the Google app (uninstall its
+  updates and turn off its automatic updates).
 - If the feed stops opening, force stop Fugueti (*Settings → Apps → Fugueti → Force stop*) and open
   it again.
 
@@ -57,7 +61,9 @@ down and keep it out of the Play Store, so the debuggable part lives in this tin
 
 ## Safety
 
-- No permissions, no stored data, no network access of its own.
+- No permissions, no network access of its own. The only stored data is whether the Google app
+  last accepted or refused the feed, which Fugueti's settings read (`StatusProvider`, same
+  caller check as the bridge).
 - Only accepts Fugueti builds (`app.fugueti.launcher*`) **signed with the same key** as this app,
   and the Google Play version (`app.fugueti.launcher.play`) signed by Google Play (its certificates
   are listed in `CallerCheck`).
