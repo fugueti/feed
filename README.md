@@ -15,6 +15,9 @@ show the Google feed (Google Discover) on the page to the left of the home scree
 
 ## Install and use
 
+Step-by-step guide with screenshots: **[fugueti.app/feed](https://fugueti.app/feed/)**. On the phone,
+**[fugueti.app/feed/apk](https://fugueti.app/feed/apk)** downloads the latest APK.
+
 1. Install [Fugueti](https://github.com/victorwalter/fugueti-launcher/releases/latest) and make it
    your home app.
 2. Download `FuguetiFeed-<version>.release.apk` from the
